@@ -2,19 +2,19 @@
 #include <stdlib.h>
 
 int main() {
-    int n;
-    if (scanf("%d", &n) != 1) return 0;
+    int k;
+    if (scanf("%d", &k) != 1) return 0;
     
-    int *a = malloc(n * sizeof(int));
-    for (int i = 0; i < n; i++) {
-        scanf("%d", &a[i]);
+    int *f = malloc(k * sizeof(int));
+    for (int i = 0; i < k; i++) {
+        scanf("%d", &f[i]);
     }
     
     int q;
     scanf("%d", &q);
     
     int *seen = calloc(1000005, sizeof(int));
-    int *answers = malloc(q*sizeof(int));
+    int *ans = malloc(q*sizeof(int));
     
     for (int i = 1; i <= q; i++) {
         int L, R;
@@ -26,21 +26,21 @@ int main() {
         int distinctcount = 0;
         
         for (int j = L; j <= R; j++) {
-            if (seen[a[j]] != i) {
-                seen[a[j]] = i;
+            if (seen[f[j]] != i) {
+                seen[f[j]] = i;
                 distinctcount++;
             }
         }
         
-        answers[i]=distinctcount;
+        ans[i]=distinctcount;
     }
     for(int i=1; i<=q; i++){
-        printf("%d\n", answers[i]);
+        printf("%d\n", ans[i]);
     }
     
-    free(a);
+    free(f);
     free(seen);
-    free(answers);
+    free(ans);
     
     return 0;
 }

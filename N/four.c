@@ -1,31 +1,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-long long mergeandcount(int *arr, int *temp, int left, int mid, int right) {
-    int i = left;
-    int j = mid;
-    int k = left;
+long long mergeandcount(int *arr, int *temp, int left, int middle, int right) {
+    int p = left;
+    int q = middle;
+    int r = left;
     long long invcount = 0;
 
-    while ((i <= mid - 1) && (j <= right)) {
-        if (arr[i] <= arr[j]) {
-            temp[k++] = arr[i++];
+    while ((p <= middle - 1) && (q <= right)) {
+        if (arr[p] <= arr[q]) {
+            temp[r++] = arr[p++];
         } else {
-            temp[k++] = arr[j++];
-            invcount += (mid - i);
+            temp[r++] = arr[q++];
+            invcount += (middle - p);
         }
     }
 
-    while (i <= mid - 1) {
-        temp[k++] = arr[i++];
+    while (p <= middle - 1) {
+        temp[r++] = arr[p++];
     }
 
-    while (j <= right) {
-        temp[k++] = arr[j++];
+    while (q <= right) {
+        temp[r++] = arr[q++];
     }
 
-    for (i = left; i <= right; i++) {
-        arr[i] = temp[i];
+    for (p = left; p <= right; p++) {
+        arr[p] = temp[p];
     }
 
     return invcount;
@@ -52,25 +52,25 @@ int main() {
     
     long long *answers = malloc(t * sizeof(long long));
     
-    for (int i = 0; i < t; i++) {
+    for (int p = 0; p < t; p++) {
         int n;
         scanf("%d", &n);
         
         int *arr = malloc(n * sizeof(int));
         int *temp = malloc(n * sizeof(int));
         
-        for (int j = 0; j < n; j++) {
-            scanf("%d", &arr[j]);
+        for (int q = 0; q < n; q++) {
+            scanf("%d", &arr[q]);
         }
         
-        answers[i] = mergesortcount(arr, temp, 0, n - 1);
+        answers[p] = mergesortcount(arr, temp, 0, n - 1);
         
         free(arr);
         free(temp);
     }
     
-    for (int i = 0; i < t; i++) {
-        printf("%lld\n", answers[i]);
+    for (int p = 0; p < t; p++) {
+        printf("%lld\n", answers[p]);
     }
     
     free(answers);
