@@ -12,39 +12,74 @@ using pll = pair<ll, ll>;
 void solve() {
     int n;
     cin >> n;
-    
-    map<pair<int, ll>, ll> freq;
-    int parity = 0;
-    ll d = 0;
-    freq[{parity, d}] = 1;
-    
-    ll ans = 0;
-    for (int i = 0; i < n; i++) {
-        char cmd;
-        cin >> cmd;
-        if (cmd == 'T') {
-            ll x;
-            cin >> x;
-            if (parity == 0) {
-                d += x;
-            } else {
-                d -= x;
-            }
-        } else {
-            parity ^= 1;
-        }
-        
-        ans += freq[{parity, d}];
-        freq[{parity, d}]++;
+    vector<long long> a(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
     }
-    
-    cout << ans << "\n";
+
+    for (int i = 0; i + 1 < n; ++i) {
+        if (llabs(a[i + 1] - a[i]) > 1) {
+            cout << -1 << '\n';
+            return;
+        }
+    }
+
+    vector<int> next_diff(n, n - 1);
+    for (int i = n - 2; i >= 0; --i) {
+        if (a[i] - i == a[i + 1] - (i + 1)) {
+            next_diff[i] = next_diff[i + 1];
+        } else {
+            next_diff[i] = i;
+        }
+    }
+
+
+    vector<int> prev_sum(n, 0);
+    for (int i = 1; i < n; ++i) {
+        if (a[i] + i == a[i - 1] + (i - 1)) {
+            prev_sum[i] = prev_sum[i - 1];
+        } else {
+            prev_sum[i] = i;
+        }
+    }
+
+
+    vector<int> max_reach(n, -1);
+    for (int i = 0; i < n; ++i) {
+        int l = prev_sum[i];
+        int r = next_diff[i];
+
+        max_reach[l] = max(max_reach[l], r);
+    }
+
+    vector<int> best_from_l(n, -1);
+    for (int j = 0; j < n; ++j) {
+        int l = prev_sum[j];
+        int r = next_diff[j];
+        best_from_l[l] = max(best_from_l[l], r);
+    }
+
+    int clappers = 0;
+    int pos = 0;
+    int cur_max = -1;
+    while (pos < n) {
+        cur_max = max(cur_max, best_from_l[pos]);
+        if (cur_max < pos) {
+            cout << -1 << '\n';
+            return;
+        }
+        ++clappers;
+        pos = cur_max + 1;
+    }
+
+    cout << clappers << '\n';
 }
 
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int t = 1;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
     cin >> t;
     while (t--) {
         solve();
