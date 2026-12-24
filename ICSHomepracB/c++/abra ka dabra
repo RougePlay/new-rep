@@ -1,0 +1,53 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+using ld = long double;
+using pii = pair<int, int>;
+using pll = pair<ll, ll>;
+
+#define all(x) (x).begin(), (x).end()
+#define sz(x) (int)(x).size()
+
+void solve() {
+    int n;
+    cin >> n;
+    
+    map<pair<int, ll>, ll> freq;
+    int parity = 0;
+    ll d = 0;
+    freq[{parity, d}] = 1;
+    
+    ll ans = 0;
+    for (int i = 0; i < n; i++) {
+        char cmd;
+        cin >> cmd;
+        if (cmd == 'T') {
+            ll x;
+            cin >> x;
+            if (parity == 0) {
+                d += x;
+            } else {
+                d -= x;
+            }
+        } else {
+            parity ^= 1;
+        }
+        
+        ans += freq[{parity, d}];
+        freq[{parity, d}]++;
+    }
+    
+    cout << ans << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int t = 1;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
