@@ -1,88 +1,73 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <map>
+ 
 using namespace std;
-
-using ll = long long;
-using ld = long double;
-using pii = pair<int, int>;
-using pll = pair<ll, ll>;
-
-#define all(x) (x).begin(), (x).end()
-#define sz(x) (int)(x).size()
-
+ 
+long long powOf2(long long n) {
+    return n & (-n);
+}
+ 
+bool isPowerOf2(long long n) {
+    return (n & (n - 1)) == 0;
+}
+ 
 void solve() {
     int n;
     cin >> n;
-    vector<long long> a(n);
-    for (int i = 0; i < n; ++i) {
-        cin >> a[i];
-    }
-
-    for (int i = 0; i + 1 < n; ++i) {
-        if (llabs(a[i + 1] - a[i]) > 1) {
-            cout << -1 << '\n';
-            return;
-        }
-    }
-
-    vector<int> next_diff(n, n - 1);
-    for (int i = n - 2; i >= 0; --i) {
-        if (a[i] - i == a[i + 1] - (i + 1)) {
-            next_diff[i] = next_diff[i + 1];
+    
+    map<long long, long long> non2;
+    vector<long long> pow2(n + 35, 0); 
+    
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        if (isPowerOf2(x)) {
+            pow2[__builtin_ctzll(x)]++;
         } else {
-            next_diff[i] = i;
+            non2[x]++;
         }
     }
-
-
-    vector<int> prev_sum(n, 0);
-    for (int i = 1; i < n; ++i) {
-        if (a[i] + i == a[i - 1] + (i - 1)) {
-            prev_sum[i] = prev_sum[i - 1];
-        } else {
-            prev_sum[i] = i;
+    
+    long long moves = 0;
+    
+    for (auto it = non2.begin(); it != non2.end(); ++it) {
+        long long pad = it->first;
+        long long count = it->second;
+        
+        if (count > 1) {
+            long long extra = count - 1;
+            moves += extra;
+            long long next_pad = pad + powOf2(pad);
+            
+            if (isPowerOf2(next_pad)) {
+                pow2[__builtin_ctzll(next_pad)] += extra;
+            } else {
+                non2[next_pad] += extra;
+            }
         }
     }
-
-
-    vector<int> max_reach(n, -1);
-    for (int i = 0; i < n; ++i) {
-        int l = prev_sum[i];
-        int r = next_diff[i];
-
-        max_reach[l] = max(max_reach[l], r);
-    }
-
-    vector<int> best_from_l(n, -1);
-    for (int j = 0; j < n; ++j) {
-        int l = prev_sum[j];
-        int r = next_diff[j];
-        best_from_l[l] = max(best_from_l[l], r);
-    }
-
-    int clappers = 0;
-    int pos = 0;
-    int cur_max = -1;
-    while (pos < n) {
-        cur_max = max(cur_max, best_from_l[pos]);
-        if (cur_max < pos) {
-            cout << -1 << '\n';
-            return;
+    
+    for (int k = 0; k < (int)pow2.size() - 1; k++) {
+        if (pow2[k] > 1) {
+            long long extra = pow2[k] - 1;
+            moves += extra;
+            pow2[k + 1] += extra;
         }
-        ++clappers;
-        pos = cur_max + 1;
     }
-
-    cout << clappers << '\n';
+    
+    cout << moves << "\n";
 }
-
+ 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
     int t;
     cin >> t;
     while (t--) {
         solve();
     }
+    
     return 0;
 }
